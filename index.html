@@ -777,6 +777,66 @@
     .badge-tests   { background: rgba(0,229,255,0.1); color: var(--accent-cyan); border: 1px solid rgba(0,229,255,0.2); }
     .badge-pass    { background: rgba(40,200,100,0.1); color: #4ade80; border: 1px solid rgba(40,200,100,0.2); }
 
+    .task-detail-block {
+      margin-top: 0.85rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+
+    .task-detail-block.problem {
+      border-left: 3px solid #F87171;
+      background: rgba(248, 113, 113, 0.035);
+    }
+
+    .task-detail-block.solution {
+      border-left: 3px solid var(--accent-cyan);
+      background: rgba(0, 229, 255, 0.035);
+    }
+
+    .task-detail-heading {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .task-detail-heading.problem {
+      color: #F87171;
+    }
+
+    .task-detail-heading.solution {
+      color: var(--accent-cyan);
+    }
+
+    .task-detail-text {
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+
+    .task-detail-text strong {
+      color: var(--text-primary);
+    }
+
+    .task-detail-text code {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent-blue);
+      background: rgba(112, 165, 255, 0.08);
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid rgba(112, 165, 255, 0.15);
+    }
+
     .task-card-links {
       display: flex; gap: 0.75rem;
       margin-top: 1rem;
@@ -1522,17 +1582,31 @@
           </a>
         </div>
         <p class="task-desc">
-          Locked down verse generation logic, edge cases (verse 0, verse 1), and the full
-          <code style="color:var(--accent-cyan);font-size:0.8rem">recite()</code> function with 14 canonical test assertions.
+          Canonical-case mapping and specification alignment for the recursive verse generator in Go.
         </p>
         <div class="task-badges">
-          <span class="badge badge-go">Go17</span>
+          <span class="badge badge-go">Go</span>
           <span class="badge badge-tests">14 Tests</span>
           <span class="badge badge-pass">✓ All Pass</span>
         </div>
+
+        <div class="task-detail-block problem">
+          <div class="task-detail-heading problem">⚠️ What Was Wrong &amp; Why It Mattered</div>
+          <div class="task-detail-text">
+            Canonical Exercism problem specifications define a single monolithic <code>recite(start, takeDown)</code> property returning raw string arrays, whereas the Go track exposes idiomatic multi-function APIs: <code>Verse(n)</code>, <code>Verses(start, stop)</code>, and <code>Song()</code>. Because canonical test UUIDs were untracked in <code>tests.toml</code> and lacked mapping rationale, track maintainers could not verify canonical compliance, leaving subtle grammatical boundary transitions (e.g. 2 &rarr; 1 &rarr; 0 bottles and plural vs. singular agreements) vulnerable to regression.
+          </div>
+        </div>
+
+        <div class="task-detail-block solution">
+          <div class="task-detail-heading solution">🛠️ What Needed To Be Fixed</div>
+          <div class="task-detail-text">
+            Added explicit TOML rationale keys and comments in <code>.meta/tests.toml</code> for canonical UUIDs; authored <code>docs/maintenance/beer-song.md</code> mapping canonical cases to Go APIs and boundary transitions; and implemented an isolated Python verification harness in <code>work/R63-T001/check.py</code> validating all 14 test scenarios without mutating learner stubs.
+          </div>
+        </div>
+
         <div class="task-card-links">
           <a href="https://github.com/S-AI-Projects/go/pull/52" target="_blank" rel="noopener" class="task-link">
-            🔗 View PR
+            🔗 View PR #52
           </a>
           <a href="https://github.com/S-AI-Projects/go/issues/1" target="_blank" rel="noopener" class="task-link">
             📋 Issue #1
@@ -1552,17 +1626,31 @@
           </a>
         </div>
         <p class="task-desc">
-          BFS shortest-path graph traversal with 8 test assertions covering direct,
-          indirect, and unreachable node relationships plus 2-pass regeneration verification.
+          Reproducible, deterministic test generator pipeline for family-tree BFS graph distance.
         </p>
         <div class="task-badges">
           <span class="badge badge-go">Go</span>
           <span class="badge badge-tests">8 Tests</span>
           <span class="badge badge-pass">✓ All Pass</span>
         </div>
+
+        <div class="task-detail-block problem">
+          <div class="task-detail-heading problem">⚠️ What Was Wrong &amp; Why It Mattered</div>
+          <div class="task-detail-text">
+            The automated test generation pipeline for <code>relative-distance</code> was undocumented and non-deterministic. Regenerating <code>cases_test.go</code> from canonical problem specifications risked unstable test ordering, divergent formatting, and environment-dependent code generation failures. Without a reproducible generation path, maintainers could not sync upstream canonical graph changes safely.
+          </div>
+        </div>
+
+        <div class="task-detail-block solution">
+          <div class="task-detail-heading solution">🛠️ What Needed To Be Fixed</div>
+          <div class="task-detail-text">
+            Documented the complete generation workflow, CLI routes, and template struct mappings in <code>docs/maintenance/relative-distance.md</code>; engineered <code>tools/course_checks/r63-t002.py</code> for deterministic, reproducible test generation; and built <code>work/R63-T002/check.py</code> to verify 8 test assertions and enforce strict 2-pass regeneration idempotency.
+          </div>
+        </div>
+
         <div class="task-card-links">
           <a href="https://github.com/S-AI-Projects/go/pull/53" target="_blank" rel="noopener" class="task-link">
-            🔗 View PR
+            🔗 View PR #53
           </a>
           <a href="https://github.com/S-AI-Projects/go/issues/2" target="_blank" rel="noopener" class="task-link">
             📋 Issue #2
@@ -1582,17 +1670,31 @@
           </a>
         </div>
         <p class="task-desc">
-          Encode/decode operations, coprimality validation, and modular inverse computation
-          with 18 test assertions. Verified mutation-testing resilience — mutant implementations correctly fail.
+          Mutation-resistant test verification targeting Go's negative remainder arithmetic.
         </p>
         <div class="task-badges">
           <span class="badge badge-go">Go</span>
           <span class="badge badge-tests">18 Tests</span>
-          <span class="badge badge-pass">✓ All Pass</span>
+          <span class="badge badge-pass">✓ Mutant Rejected</span>
         </div>
+
+        <div class="task-detail-block problem">
+          <div class="task-detail-heading problem">⚠️ What Was Wrong &amp; Why It Mattered</div>
+          <div class="task-detail-text">
+            Go's <code>%</code> operator implements truncated division where negative dividends yield negative remainders (e.g., <code>-7 % 26 == -7</code>, not <code>19</code>). A faulty cipher implementation using naive <code>% 26</code> during decoding produces invalid negative byte offsets and corrupts plaintext. The track lacked mutation test coverage to verify that test suites reliably detect and reject this silent arithmetic flaw.
+          </div>
+        </div>
+
+        <div class="task-detail-block solution">
+          <div class="task-detail-heading solution">🛠️ What Needed To Be Fixed</div>
+          <div class="task-detail-text">
+            Crafted a deliberate mutant implementation exhibiting the truncated negative modulo bug; added pedagogical debugging hints in <code>.docs/hints.md</code> explaining Go's modulus vs remainder behavior; cataloged the mutant behavior in <code>docs/maintenance/affine-cipher.md</code>; and built <code>work/R63-T003/check.py</code> asserting that reference passes all 18 tests while the mutant is deterministically rejected.
+          </div>
+        </div>
+
         <div class="task-card-links">
           <a href="https://github.com/S-AI-Projects/go/pull/54" target="_blank" rel="noopener" class="task-link">
-            🔗 View PR
+            🔗 View PR #54
           </a>
           <a href="https://github.com/S-AI-Projects/go/issues/3" target="_blank" rel="noopener" class="task-link">
             📋 Issue #3
@@ -1612,17 +1714,31 @@
           </a>
         </div>
         <p class="task-desc">
-          Match result parsing, standings calculation (W/D/L points), and tiebreaker
-          ordering with 20 assertions. Verified alphabetical sort when teams are equal on points.
+          Refactored league standings calculation and formalization of scoring invariants.
         </p>
         <div class="task-badges">
           <span class="badge badge-go">Go</span>
           <span class="badge badge-tests">20 Tests</span>
           <span class="badge badge-pass">✓ All Pass</span>
         </div>
+
+        <div class="task-detail-block problem">
+          <div class="task-detail-heading problem">⚠️ What Was Wrong &amp; Why It Mattered</div>
+          <div class="task-detail-text">
+            The reference implementation in <code>.meta/example.go</code> contained deeply coupled, duplicated tally mutations inside a monolithic <code>switch</code> statement. This made the code error-prone to maintain and obscured the core domain invariants: Matches Played ($MP = W + D + L$) and Total Points ($P = 3W + 1D$). Furthermore, tiebreaking rules (points descending, team name alphabetically ascending) required explicit invariant locking.
+          </div>
+        </div>
+
+        <div class="task-detail-block solution">
+          <div class="task-detail-heading solution">🛠️ What Needed To Be Fixed</div>
+          <div class="task-detail-text">
+            Refactored match result recording by encapsulating tally logic into a dedicated <code>recordOutcome(o outcome)</code> receiver method on <code>teamResult</code>; codified mathematical league invariants in comments; ensured two-tier sorting stability; and verified the refactored architecture across all 20 canonical cases in <code>work/R63-T004/check.py</code>.
+          </div>
+        </div>
+
         <div class="task-card-links">
           <a href="https://github.com/S-AI-Projects/go/pull/55" target="_blank" rel="noopener" class="task-link">
-            🔗 View PR
+            🔗 View PR #55
           </a>
           <a href="https://github.com/S-AI-Projects/go/issues/4" target="_blank" rel="noopener" class="task-link">
             📋 Issue #4
@@ -1642,17 +1758,31 @@
           </a>
         </div>
         <p class="task-desc">
-          4d6-drop-lowest ability score generation, modifier calculation, and HP formula
-          with 19 assertions. Statistical distribution validation across all score ranges.
+          Complexity profiling and statistical boundary verification for 4d6 dice simulations.
         </p>
         <div class="task-badges">
           <span class="badge badge-go">Go</span>
           <span class="badge badge-tests">19 Tests</span>
           <span class="badge badge-pass">✓ All Pass</span>
         </div>
+
+        <div class="task-detail-block problem">
+          <div class="task-detail-heading problem">⚠️ What Was Wrong &amp; Why It Mattered</div>
+          <div class="task-detail-text">
+            The reference implementation lacked formal computational complexity boundaries and empirical scaling characterization. Maintainers had no performance benchmark to determine whether pseudo-random dice generation (4d6 drop lowest) and constitution modifier calculations were strictly constant-time $O(1)$ or liable to introduce CPU/memory bottlenecks under high-volume simulation runs.
+          </div>
+        </div>
+
+        <div class="task-detail-block solution">
+          <div class="task-detail-heading solution">🛠️ What Needed To Be Fixed</div>
+          <div class="task-detail-text">
+            Added formal algorithmic complexity annotations ($O(1)$ time and memory) in <code>.meta/example.go</code>; authored <code>docs/maintenance/dnd-character.md</code> documenting empirical operation bounds and microsecond execution metrics; and wrote <code>work/R63-T005/check.py</code> verifying score range constraints ($[3, 18]$) and modifier correctness across 10,000 Monte Carlo iterations.
+          </div>
+        </div>
+
         <div class="task-card-links">
           <a href="https://github.com/S-AI-Projects/go/pull/56" target="_blank" rel="noopener" class="task-link">
-            🔗 View PR
+            🔗 View PR #56
           </a>
           <a href="https://github.com/S-AI-Projects/go/issues/5" target="_blank" rel="noopener" class="task-link">
             📋 Issue #5
@@ -1672,17 +1802,31 @@
           </a>
         </div>
         <p class="task-desc">
-          Goroutine-based concurrent frequency counting with channel merging.
-          14 assertions validated across both sequential and parallel approaches.
+          Dual-pattern concurrency architecture comparing channel fan-in vs. WaitGroup slice indexing.
         </p>
         <div class="task-badges">
           <span class="badge badge-go">Go</span>
           <span class="badge badge-tests">14 Tests</span>
-          <span class="badge badge-pass">✓ All Pass</span>
+          <span class="badge badge-pass">✓ Dual Verified</span>
         </div>
+
+        <div class="task-detail-block problem">
+          <div class="task-detail-heading problem">⚠️ What Was Wrong &amp; Why It Mattered</div>
+          <div class="task-detail-text">
+            The exercise provided only a single concurrency paradigm without explaining trade-offs. Learners and contributors were often confused between using buffered channels (streaming fan-in) versus disjoint slice indexing with <code>sync.WaitGroup</code> (zero channel allocation overhead), leading to channel deadlocks, data races, and unoptimized memory layouts in high-throughput concurrent workloads.
+          </div>
+        </div>
+
+        <div class="task-detail-block solution">
+          <div class="task-detail-heading solution">🛠️ What Needed To Be Fixed</div>
+          <div class="task-detail-text">
+            Authored comprehensive concurrency pattern comparisons with a worked step-by-step example in <code>.docs/hints.md</code>; engineered a complete race-free alternative implementation (<code>work/R63-T006/alternative.go</code>) utilizing pre-allocated slice indices; and built <code>work/R63-T006/check.py</code> verifying that both concurrency patterns produce bit-exact identical frequency maps across all 14 tests.
+          </div>
+        </div>
+
         <div class="task-card-links">
           <a href="https://github.com/S-AI-Projects/go/pull/57" target="_blank" rel="noopener" class="task-link">
-            🔗 View PR
+            🔗 View PR #57
           </a>
           <a href="https://github.com/S-AI-Projects/go/issues/6" target="_blank" rel="noopener" class="task-link">
             📋 Issue #6
@@ -1702,17 +1846,31 @@
           </a>
         </div>
         <p class="task-desc">
-          Sliding window substring extraction with 19 assertions + 2 micro-examples.
-          Full error handling for span &gt; length and empty series edge cases.
+          Go string memory model guidance on byte-level slicing versus multi-byte UTF-8 runes.
         </p>
         <div class="task-badges">
           <span class="badge badge-go">Go</span>
           <span class="badge badge-tests">19 Tests</span>
           <span class="badge badge-pass">✓ All Pass</span>
         </div>
+
+        <div class="task-detail-block problem">
+          <div class="task-detail-heading problem">⚠️ What Was Wrong &amp; Why It Mattered</div>
+          <div class="task-detail-text">
+            In Go, strings are read-only byte slices (<code>[]byte</code>). Learners commonly assume that <code>s[low:high]</code> slices individual characters; while valid for single-byte ASCII digits, slicing strings containing multi-byte UTF-8 runes (such as <code>'€'</code> or unicode symbols) slices across raw byte boundaries, corrupting code points and generating invalid strings (e.g. <code>"491\xe2"</code>). The exercise lacked clear guidance on when $O(1)$ byte slicing is safe vs. when rune conversion is mandatory.
+          </div>
+        </div>
+
+        <div class="task-detail-block solution">
+          <div class="task-detail-heading solution">🛠️ What Needed To Be Fixed</div>
+          <div class="task-detail-text">
+            Added detailed Go specification guidance on byte vs. rune slicing in <code>.docs/hints.md</code>; provided two executable micro-examples illustrating clean ASCII slicing vs. multi-byte boundary corruption; and built <code>work/R63-T007/check.py</code> validating contiguous slice extraction, out-of-bounds error handling, and specification conformity across 19 tests.
+          </div>
+        </div>
+
         <div class="task-card-links">
           <a href="https://github.com/S-AI-Projects/go/pull/58" target="_blank" rel="noopener" class="task-link">
-            🔗 View PR
+            🔗 View PR #58
           </a>
           <a href="https://github.com/S-AI-Projects/go/issues/7" target="_blank" rel="noopener" class="task-link">
             📋 Issue #7
@@ -1732,17 +1890,31 @@
           </a>
         </div>
         <p class="task-desc">
-          Layer-by-layer spiral fill with boundary contraction. 7 test assertions + 3 invalid
-          fixture verifications covering 0×0, 1×1, and NxN matrices.
+          Maintained file architecture map and path traversal verification for test discovery.
         </p>
         <div class="task-badges">
           <span class="badge badge-go">Go</span>
           <span class="badge badge-tests">7 Tests</span>
           <span class="badge badge-pass">✓ All Pass</span>
         </div>
+
+        <div class="task-detail-block problem">
+          <div class="task-detail-heading problem">⚠️ What Was Wrong &amp; Why It Mattered</div>
+          <div class="task-detail-text">
+            The role separation between hand-maintained source files, auto-generated test suites (<code>cases_test.go</code>), and metadata definitions (<code>.meta/config.json</code>) was unmapped. Automated track test runners and CI bots were susceptible to path traversal errors or missing file panics if relative file paths in <code>config.json</code> were malformed or traversed outside the exercise directory.
+          </div>
+        </div>
+
+        <div class="task-detail-block solution">
+          <div class="task-detail-heading solution">🛠️ What Needed To Be Fixed</div>
+          <div class="task-detail-text">
+            Created a comprehensive File Role Map and path resolution guide in <code>docs/maintenance/spiral-matrix.md</code>; implemented automated path safety checks in <code>tools/course_checks/r63-t008.py</code> enforcing root anchoring and rejecting directory traversal (<code>..</code>); and verified matrix generation across dimensions $0 \times 0$ to $5 \times 5$ in <code>work/R63-T008/check.py</code>.
+          </div>
+        </div>
+
         <div class="task-card-links">
           <a href="https://github.com/S-AI-Projects/go/pull/59" target="_blank" rel="noopener" class="task-link">
-            🔗 View PR
+            🔗 View PR #59
           </a>
           <a href="https://github.com/S-AI-Projects/go/issues/8" target="_blank" rel="noopener" class="task-link">
             📋 Issue #8
@@ -1762,17 +1934,31 @@
           </a>
         </div>
         <p class="task-desc">
-          24-hour modular arithmetic with 74 test assertions across 3 modes: creation,
-          add/subtract arithmetic, and clock equality. Hash-verified wrap-around at midnight.
+          Isolated sandbox test runner with SHA-256 cryptographic immutability protection.
         </p>
         <div class="task-badges">
           <span class="badge badge-go">Go</span>
           <span class="badge badge-tests">74 Tests</span>
-          <span class="badge badge-pass">✓ All Pass</span>
+          <span class="badge badge-pass">✓ Immutability Verified</span>
         </div>
+
+        <div class="task-detail-block problem">
+          <div class="task-detail-heading problem">⚠️ What Was Wrong &amp; Why It Mattered</div>
+          <div class="task-detail-text">
+            Maintainers verifying clock reference solutions were running tests directly in-place inside the exercise working tree. This created a severe maintenance hazard: accidental in-place overwriting of the learner solution stub (<code>clock.go</code>) with reference code, corrupting the learner starter files and causing accidental solution leakage in Git commits.
+          </div>
+        </div>
+
+        <div class="task-detail-block solution">
+          <div class="task-detail-heading solution">🛠️ What Needed To Be Fixed</div>
+          <div class="task-detail-text">
+            Engineered an isolated execution runner in <code>tools/course_checks/r63-t009.py</code> that copies files to an ephemeral sandbox before substituting references; enforces SHA-256 pre- and post-run hash assertions ensuring learner files remain byte-identical; documented isolation guarantees in <code>docs/maintenance/clock.md</code>; and validated 74 tests across creation, arithmetic, and equality in <code>work/R63-T009/check.py</code>.
+          </div>
+        </div>
+
         <div class="task-card-links">
           <a href="https://github.com/S-AI-Projects/go/pull/60" target="_blank" rel="noopener" class="task-link">
-            🔗 View PR
+            🔗 View PR #60
           </a>
           <a href="https://github.com/S-AI-Projects/go/issues/9" target="_blank" rel="noopener" class="task-link">
             📋 Issue #9
@@ -1792,17 +1978,31 @@
           </a>
         </div>
         <p class="task-desc">
-          Iterative bisection with 12 test assertions covering left-half, right-half, boundary,
-          empty array, and ErrNotFound error propagation. Verified 0-based index return.
+          Formal contract decision table and edge-case specification for iterative bisection.
         </p>
         <div class="task-badges">
           <span class="badge badge-go">Go</span>
           <span class="badge badge-tests">12 Tests</span>
           <span class="badge badge-pass">✓ All Pass</span>
         </div>
+
+        <div class="task-detail-block problem">
+          <div class="task-detail-heading problem">⚠️ What Was Wrong &amp; Why It Mattered</div>
+          <div class="task-detail-text">
+            The exercise contract for <code>SearchInts</code> had subtle boundary rules that were undocumented: returning a <code>-1</code> integer sentinel instead of an error object, undefined behavior when slices are unsorted, midpoint integer truncation on even arrays, and handling empty or <code>nil</code> slices. Without a decision table, learners frequently introduced off-by-one errors or panics during boundary crossings.
+          </div>
+        </div>
+
+        <div class="task-detail-block solution">
+          <div class="task-detail-heading solution">🛠️ What Needed To Be Fixed</div>
+          <div class="task-detail-text">
+            Constructed a comprehensive Decision Table &amp; Case Walkthrough in <code>.docs/hints.md</code> analyzing all 11 canonical test conditions (single element, empty array, missing values, odd/even bounds); explicitly documented behavior outside the contract (unsorted slices, duplicate handling); and verified exact index returns and error propagation across 12 tests in <code>work/R63-T010/check.py</code>.
+          </div>
+        </div>
+
         <div class="task-card-links">
           <a href="https://github.com/S-AI-Projects/go/pull/61" target="_blank" rel="noopener" class="task-link">
-            🔗 View PR
+            🔗 View PR #61
           </a>
           <a href="https://github.com/S-AI-Projects/go/issues/10" target="_blank" rel="noopener" class="task-link">
             📋 Issue #10
